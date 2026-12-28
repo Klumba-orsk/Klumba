@@ -73,15 +73,25 @@ img { max-width:100%; }
 .menu-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:98; opacity:0; pointer-events:none; transition:opacity .3s; }
 .menu-backdrop.show { opacity:1; pointer-events:auto; }
 
+/* ===== Нижняя навигация (мобилка) ===== */
+.bottom-nav { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--white); border-top:1px solid var(--border); z-index:99; padding:6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -2px 12px rgba(0,0,0,.06); }
+.bottom-nav-inner { display:flex; align-items:center; }
+.bn-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 4px; border:none; background:none; cursor:pointer; color:var(--text-muted); font-size:11px; font-weight:500; font-family:inherit; transition:color .2s; position:relative; }
+.bn-item svg { width:22px; height:22px; }
+.bn-item.active { color:var(--brand-dark); }
+.bn-item .bn-badge { position:absolute; top:2px; right:calc(50% - 18px); min-width:16px; height:16px; background:var(--danger); color:#fff; border-radius:8px; font-size:10px; font-weight:700; display:none; align-items:center; justify-content:center; padding:0 4px; }
+.bn-item .bn-badge.active { display:flex; }
+
 .view { display:none; }
 .view.active { display:block; }
 
 .hero { position:relative; background:var(--brand-dark); color:var(--white); overflow:hidden; min-height:560px; display:flex; align-items:center; }
 .hero-bg { position:absolute; inset:0; background:url('BG2.png') center/cover no-repeat; }
 .hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg, rgba(45,74,62,.85) 0%, rgba(45,74,62,.6) 30%, rgba(45,74,62,.2) 50%, transparent 70%); }
-.hero-content { position:relative; z-index:2; padding:80px 0; }
+.hero-content { position:relative; z-index:2; padding:80px 24px; }
 .hero-inner { max-width:600px; }
-.hero-badge { display:inline-block; padding:6px 14px; background:rgba(255,255,255,.15); backdrop-filter:blur(10px); border-radius:999px; font-size:12px; margin-bottom:24px; border:1px solid rgba(255,255,255,.2); }
+.hero-badge { display:inline-block; padding:8px 18px; background:rgba(255,255,255,.15); backdrop-filter:blur(10px); border-radius:999px; font-size:15px; margin-bottom:24px; border:1px solid rgba(255,255,255,.2); }
+.hero-badge b { font-size:18px; font-weight:800; letter-spacing:.5px; }
 .hero-title { font-size:56px; font-weight:800; line-height:1.1; margin-bottom:20px; letter-spacing:-1px; text-shadow: 0 2px 8px rgba(0,0,0,.3); }
 .hero-subtitle { font-size:16px; line-height:1.6; opacity:.95; margin-bottom:32px; max-width:480px; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
 .hero-buttons { display:flex; gap:12px; margin-bottom:32px; flex-wrap:wrap; }
@@ -416,8 +426,10 @@ img { max-width:100%; }
   .btn-profile{max-width:100px;padding:8px 10px;font-size:13px}
   .btn-profile .profile-name-text{display:none}
   .hero{min-height:auto}
-  .hero-content{padding:48px 0}
+  .hero-content{padding:48px 16px}
   .hero-title{font-size:30px;letter-spacing:-.5px}
+  .hero-badge{font-size:14px;padding:7px 14px}
+  .hero-badge b{font-size:16px}
   .hero-subtitle{font-size:15px;margin-bottom:24px}
   .hero-buttons{gap:10px}
   .btn-primary,.btn-outline{padding:13px 20px;font-size:14px;flex:1;justify-content:center}
@@ -467,10 +479,12 @@ img { max-width:100%; }
   .admin-stat .num{font-size:24px}
   .profile-card{padding:20px}
   .order-card{padding:16px}
-  .toast{left:16px;right:16px;bottom:16px;max-width:none;text-align:center}
+  .toast{left:16px;right:16px;bottom:84px;max-width:none;text-align:center}
   .footer{padding-top:40px}
   .footer-grid{grid-template-columns:1fr;gap:28px}
   .footer-bottom{flex-direction:column;gap:8px;text-align:center;justify-content:center}
+  .bottom-nav{display:block}
+  body{padding-bottom:64px}
 }
 @media (max-width:420px){
   .products-grid,.delivery-grid{grid-template-columns:1fr}
@@ -543,7 +557,7 @@ img { max-width:100%; }
     <div class="hero-overlay"></div>
     <div class="container hero-content">
       <div class="hero-inner">
-        <span class="hero-badge">Цветы в Орске · магазин «Клумба»</span>
+        <span class="hero-badge">Цветы в Орске · магазин «<b>Клумба</b>»</span>
         <h1 class="hero-title">Букеты, которые говорят за вас</h1>
         <p class="hero-subtitle">Авторские букеты, монобукеты и цветочные композиции. Собираем с душой — вручную, из свежих цветов.</p>
         <div class="hero-buttons">
@@ -731,6 +745,34 @@ img { max-width:100%; }
   </div>
 </footer>
 
+<!-- Нижняя навигация (мобилка) -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-inner">
+    <button class="bn-item active" data-page="home" onclick="navigate('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+      Главная
+    </button>
+    <button class="bn-item" data-page="catalog" onclick="navigate('catalog')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Каталог
+    </button>
+    <button class="bn-item" data-page="search" onclick="openSearch()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Поиск
+    </button>
+    <button class="bn-item" data-page="favorites" onclick="handleFavClick()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span class="bn-badge" id="bnFavBadge">0</span>
+      Избранное
+    </button>
+    <button class="bn-item" data-page="cart" onclick="handleCartClick()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="bn-badge" id="bnCartBadge">0</span>
+      Корзина
+    </button>
+  </div>
+</nav>
+
 <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)"><div class="cart-panel"><div class="cart-header"><h3>Корзина</h3><button class="cart-close" onclick="closeCart()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div id="cartContent"></div></div></div>
 
 <div class="modal-overlay" id="checkoutOverlay"><div class="modal"><button class="modal-close" onclick="closeCheckout()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>Оформление заказа</h3><p class="modal-sub">Заполните данные для доставки. Мы свяжемся с вами для подтверждения.</p><div class="checkout-summary" id="checkoutSummary"></div><form onsubmit="submitCheckout(event)"><div class="checkout-form-row"><div class="checkout-form-group"><label>Ваше имя</label><input type="text" id="ckName" placeholder="Например, Анна" required></div><div class="checkout-form-group"><label>Телефон</label><input type="tel" id="ckPhone" placeholder="+7 (___) ___-__-__" required></div></div><div class="checkout-form-group"><label>Адрес доставки</label><input type="text" id="ckAddress" placeholder="Город, улица, дом, квартира / офис" required></div><div class="checkout-form-row"><div class="checkout-form-group"><label>Дата доставки</label><input type="date" id="ckDate" required></div><div class="checkout-form-group"><label>Время доставки</label><select id="ckTime" required><option value="">Выберите время</option><option>09:00 – 12:00</option><option>12:00 – 15:00</option><option>15:00 – 18:00</option><option>18:00 – 21:00</option></select></div></div><div class="checkout-form-group"><label>Комментарий к заказу</label><textarea id="ckComment" placeholder="Пожелания к букету, получателю или доставке"></textarea></div><div class="checkbox-group"><input type="checkbox" id="ckPhoto"><label for="ckPhoto">Хочу получить фото букета перед доставкой (бесплатно)</label></div><button type="submit" class="checkout-submit">Отправить заказ менеджеру</button><p class="checkout-note">Нажимая кнопку, вы отправляете данные заказа менеджеру по электронной почте.</p></form></div></div>
@@ -740,6 +782,8 @@ img { max-width:100%; }
 <div class="modal-overlay" id="reviewOverlay"><div class="modal" style="max-width:480px"><button class="modal-close" onclick="closeReviewModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>Оставить отзыв</h3><p class="modal-sub">Расскажите о вашем опыте покупки в «Клумбе»</p><form onsubmit="submitReview(event)"><div class="checkout-form-row"><div class="checkout-form-group"><label>Ваше имя</label><input type="text" id="reviewName" placeholder="Ваше имя" required></div><div class="checkout-form-group"><label>Оценка</label><select id="reviewRating" required><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div></div><div class="checkout-form-group"><label>Ваш отзыв</label><textarea id="reviewText" placeholder="Поделитесь впечатлениями..." required style="min-height:100px"></textarea></div><div class="checkout-form-group"><label>Фото (необязательно)</label><div class="file-upload" id="reviewFileUpload"><input type="file" accept="image/*" id="reviewFileInput" onchange="handleReviewPhoto(event)"><div class="file-upload-placeholder"><div class="file-upload-icon">📷</div><div class="file-upload-text">Нажмите, чтобы добавить фото</div><div class="file-upload-hint">JPG, PNG до 2 МБ</div></div><div class="file-upload-preview"><img id="reviewPreviewImg" alt="preview"><div class="file-upload-overlay">Сменить фото</div></div></div></div><button type="submit" class="checkout-submit">Опубликовать отзыв</button></form></div></div>
 
 <div class="modal-overlay" id="authOverlay"><div class="modal login-modal"><button class="modal-close" onclick="closeAuthModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3 id="authTitle">Вход в аккаунт</h3><p class="modal-sub">Войдите, чтобы сохранять избранное и корзину</p><div class="auth-tabs"><button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Вход</button><button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Регистрация</button></div><div id="authError" class="login-error"></div><form id="authForm" onsubmit="submitAuth(event)"><div class="checkout-form-group" id="authNameGroup" style="display:none"><label>Имя</label><input type="text" id="authName" placeholder="Ваше имя"></div><div class="checkout-form-group"><label>Email</label><input type="email" id="authEmail" placeholder="example@mail.ru" required></div><div class="checkout-form-group" id="authPhoneGroup" style="display:none"><label>Телефон</label><input type="tel" id="authPhone" placeholder="+7 (___) ___-__-__"></div><div class="checkout-form-group"><label>Пароль</label><input type="password" id="authPassword" placeholder="Минимум 6 символов" required minlength="6"></div><button type="submit" class="checkout-submit" id="authSubmitBtn">Войти</button></form></div></div>
+
+<div class="modal-overlay" id="searchOverlay"><div class="modal" style="max-width:520px"><button class="modal-close" onclick="closeSearchModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>Поиск букетов</h3><p class="modal-sub">Введите название или описание букета</p><div class="checkout-form-group"><input type="text" id="searchInput" placeholder="Например: розы, тюльпаны..." oninput="renderSearchResults()" style="width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:12px;font-size:16px;font-family:inherit"></div><div class="products-grid" id="searchResults" style="grid-template-columns:repeat(2,1fr);margin-top:20px"></div></div></div>
 
 <div class="modal-overlay" id="productOverlay"><div class="modal"><button class="modal-close" onclick="closeProductForm()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3 id="productFormTitle">Добавить букет</h3><p class="modal-sub">Заполните данные о букете.</p><form onsubmit="saveProduct(event)"><input type="hidden" id="pfId"><div class="checkout-form-group"><label>Название</label><input type="text" id="pfName" placeholder="Букет №..." required></div><div class="checkout-form-group"><label>Описание</label><textarea id="pfDesc" placeholder="Собран флористом из свежих цветов..." required></textarea></div><div class="checkout-form-row"><div class="checkout-form-group"><label>Цена, ₽</label><input type="number" id="pfPrice" placeholder="2800" min="0" required></div><div class="checkout-form-group"><label>Категория</label><select id="pfCategory"></select></div></div><div class="checkout-form-group"><label>Повод</label><select id="pfOccasion"></select></div><div class="checkout-form-group"><label>Фото букета</label><div class="file-upload" id="pfFileUpload"><input type="file" accept="image/*" onchange="handleFileSelect(event,'pf')"><div class="file-upload-placeholder"><div class="file-upload-icon">📷</div><div class="file-upload-text">Нажмите, чтобы выбрать фото</div><div class="file-upload-hint">JPG, PNG до 2 МБ</div></div><div class="file-upload-preview"><img id="pfPreviewImg" alt="preview"><div class="file-upload-overlay">Сменить фото</div></div></div></div><button type="submit" class="checkout-submit">Сохранить букет</button></form></div></div>
 
@@ -852,6 +896,7 @@ async function navigate(page, occasion=null, category=null, price=null){
   const view = document.getElementById('view-'+page);
   (view || document.getElementById('view-home')).classList.add('active');
   document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active', l.dataset.page===page));
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
   if(page==='catalog'){ if(occasion) filters.occasion=occasion; if(category) filters.category=category; if(price) filters.price=price; await pullFromSupabase(); renderFilterTags(); renderCatalog(); }
   if(page==='favorites'){ await pullFromSupabase(); renderFavorites(); }
   if(page==='reviews'){ await pullFromSupabase(); renderReviews(); }
@@ -1144,6 +1189,9 @@ function updateBadges(){
   const cc=user&&user.cart?user.cart.length:0, fc=user&&user.favorites?user.favorites.length:0;
   const cb=document.getElementById('cartBadge'), fb=document.getElementById('favBadge');
   cb.textContent=cc; cb.classList.toggle('active',cc>0); fb.textContent=fc; fb.classList.toggle('active',fc>0);
+  const bcb=document.getElementById('bnCartBadge'), bfb=document.getElementById('bnFavBadge');
+  if(bcb){ bcb.textContent=cc; bcb.classList.toggle('active',cc>0); }
+  if(bfb){ bfb.textContent=fc; bfb.classList.toggle('active',fc>0); }
 }
 function openCart(){
   const user=getCurrentUser();
@@ -1465,6 +1513,23 @@ async function saveCategory(e){
   showToast('Категория добавлена','success'); await syncCategoriesToSb();
 }
 
+function openSearch(){
+  document.getElementById('searchInput').value='';
+  renderSearchResults();
+  document.getElementById('searchOverlay').classList.add('active');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('searchInput').focus(),200);
+}
+function closeSearchModal(){ document.getElementById('searchOverlay').classList.remove('active'); document.body.style.overflow=''; }
+function renderSearchResults(){
+  const q=val('searchInput').toLowerCase().trim();
+  const g=document.getElementById('searchResults');
+  if(!q){ g.innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:14px;padding:20px">Введите запрос для поиска</p>'; return; }
+  const res=db.products.filter(p=>(p.name+' '+p.desc+' '+(p.category||'')+' '+(p.occasion||'')).toLowerCase().includes(q));
+  if(!res.length){ g.innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:14px;padding:20px">Ничего не найдено</p>'; return; }
+  g.innerHTML=res.map(p=>productCardHTML(p)).join('');
+}
+
 let authMode = 'login';
 function openAuthModal(){ document.getElementById('authOverlay').classList.add('active'); document.body.style.overflow='hidden'; switchAuthTab('login'); }
 function closeAuthModal(){ document.getElementById('authOverlay').classList.remove('active'); document.body.style.overflow=''; document.getElementById('authError').classList.remove('show'); document.getElementById('authForm').reset(); }
@@ -1580,7 +1645,7 @@ function val(id){ return document.getElementById(id).value.trim(); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function escAttr(s){ return String(s==null?'':s).replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
 function showToast(msg,type=''){ const t=document.getElementById('toast'); t.textContent=msg; t.className='toast show '+type; clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>t.classList.remove('show'),2500); }
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeCart(); closeCheckout(); closeReviewModal(); closeProductForm(); closeCategoryForm(); closeThanks(); closeAuthModal(); closeMenu(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeCart(); closeCheckout(); closeReviewModal(); closeProductForm(); closeCategoryForm(); closeThanks(); closeAuthModal(); closeSearchModal(); closeMenu(); } });
 window.addEventListener('scroll',()=>{ const h=document.querySelector('.header'); h.style.boxShadow=window.scrollY>10?'0 2px 20px rgba(0,0,0,.05)':'none'; });
 
 renderHomeCategories(); renderHomeOccasions(); renderHomeProducts(); renderFilterTags(); renderCatalog(); renderReviews(); fillCustomOccasions(); updateBadges(); updateAuthUI();
