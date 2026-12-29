@@ -86,20 +86,19 @@ img { max-width:100%; }
 .view.active { display:block; }
 
 .hero { position:relative; background:var(--brand-dark); color:var(--white); overflow:hidden; min-height:560px; display:flex; align-items:center; }
-.hero-bg { position:absolute; inset:0; background:url('BG2.png') center/cover no-repeat; }
-.hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg, rgba(45,74,62,.85) 0%, rgba(45,74,62,.6) 30%, rgba(45,74,62,.2) 50%, transparent 70%); }
+.hero-bg { position:absolute; inset:0; background:url('BG1.png') center/cover no-repeat; }
 .hero-content { position:relative; z-index:2; padding:80px 24px; }
-.hero-inner { max-width:600px; }
-.hero-badge { display:inline-block; padding:8px 18px; background:rgba(255,255,255,.15); backdrop-filter:blur(10px); border-radius:999px; font-size:15px; margin-bottom:24px; border:1px solid rgba(255,255,255,.2); }
-.hero-badge b { font-size:18px; font-weight:800; letter-spacing:.5px; }
-.hero-title { font-size:56px; font-weight:800; line-height:1.1; margin-bottom:20px; letter-spacing:-1px; text-shadow: 0 2px 8px rgba(0,0,0,.3); }
-.hero-subtitle { font-size:16px; line-height:1.6; opacity:.95; margin-bottom:32px; max-width:480px; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.hero-inner { max-width:680px; }
+.hero-badge { display:inline-block; padding:10px 20px; background:rgba(255,255,255,.15); backdrop-filter:blur(10px); border-radius:999px; font-size:15px; margin-bottom:24px; border:1px solid rgba(255,255,255,.2); line-height:1.1; }
+.hero-badge b { font-size:56px; font-weight:800; letter-spacing:-1px; line-height:1; vertical-align:middle; }
+.hero-title { font-size:56px; font-weight:800; line-height:1.1; margin-bottom:20px; letter-spacing:-1px; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+.hero-subtitle { font-size:16px; line-height:1.6; opacity:.95; margin-bottom:32px; max-width:520px; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
 .hero-buttons { display:flex; gap:12px; margin-bottom:32px; flex-wrap:wrap; }
 .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 24px; background:var(--white); color:var(--brand-dark); border-radius:999px; text-decoration:none; font-size:14px; font-weight:600; border:none; cursor:pointer; transition:all .2s; }
 .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(0,0,0,.2); }
 .btn-outline { display:inline-flex; align-items:center; gap:8px; padding:14px 24px; background:transparent; color:var(--white); border-radius:999px; text-decoration:none; font-size:14px; font-weight:500; border:1px solid rgba(255,255,255,.4); cursor:pointer; transition:all .2s; }
 .btn-outline:hover { background:rgba(255,255,255,.1); border-color:var(--white); }
-.hero-features { display:flex; gap:24px; font-size:13px; opacity:.95; flex-wrap:wrap; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.hero-features { display:flex; gap:24px; font-size:13px; opacity:.95; flex-wrap:wrap; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
 .hero-feature { display:flex; align-items:center; gap:8px; }
 
 .section { padding:80px 0; }
@@ -399,6 +398,7 @@ img { max-width:100%; }
 
 @media (max-width:1024px){
   .hero-title{font-size:42px}
+  .hero-badge b{font-size:42px}
   .products-grid,.price-grid,.features-grid,.delivery-grid{grid-template-columns:repeat(2,1fr)}
   .reviews-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}
   .custom-grid{grid-template-columns:1fr}.page-header h1{font-size:32px}
@@ -429,8 +429,8 @@ img { max-width:100%; }
   .hero{min-height:auto}
   .hero-content{padding:48px 16px}
   .hero-title{font-size:30px;letter-spacing:-.5px}
-  .hero-badge{font-size:14px;padding:7px 14px}
-  .hero-badge b{font-size:16px}
+  .hero-badge{font-size:13px;padding:8px 14px}
+  .hero-badge b{font-size:30px;letter-spacing:-.5px}
   .hero-subtitle{font-size:15px;margin-bottom:24px}
   .hero-buttons{gap:10px}
   .btn-primary,.btn-outline{padding:13px 20px;font-size:14px;flex:1;justify-content:center}
@@ -490,6 +490,7 @@ img { max-width:100%; }
 @media (max-width:420px){
   .products-grid,.delivery-grid{grid-template-columns:1fr}
   .hero-title{font-size:27px}
+  .hero-badge b{font-size:27px}
 }
 </style>
 </head>
@@ -555,12 +556,11 @@ img { max-width:100%; }
 <div class="view active" id="view-home">
   <section class="hero">
     <div class="hero-bg"></div>
-    <div class="hero-overlay"></div>
     <div class="container hero-content">
       <div class="hero-inner">
-        <span class="hero-badge">Цветы в Орске · магазин «<b>Клумба</b>»</span>
+        <span class="hero-badge">Цветы в Орске · Салон цветов «<b>Клумба</b>»</span>
         <h1 class="hero-title">Букеты, которые говорят за вас</h1>
-        <p class="hero-subtitle">Авторские букеты, монобукеты и цветочные композиции. Собираем с душой — вручную, из свежих цветов.</p>
+        <p class="hero-subtitle">Авторские букеты, монобукеты, цветочные композиции и комнатные цветы. Собираем с душой — вручную, из свежих цветов.</p>
         <div class="hero-buttons">
           <button class="btn-primary" onclick="navigate('catalog')">Выбрать букет <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
           <button class="btn-outline" onclick="navigate('custom')">Заказать букет</button>
