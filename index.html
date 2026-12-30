@@ -87,26 +87,19 @@ img { max-width:100%; }
 
 .hero { position:relative; background:var(--brand-dark); color:var(--white); overflow:hidden; min-height:560px; display:flex; align-items:center; }
 .hero-bg { position:absolute; inset:0; background:url('BG2.png') center/cover no-repeat; }
-.hero::before {
-  content:'';
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 25%, rgba(0,0,0,.1) 45%, transparent 65%);
-  z-index:1;
-  pointer-events:none;
-}
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg, rgba(45,74,62,.85) 0%, rgba(45,74,62,.6) 30%, rgba(45,74,62,.2) 50%, transparent 70%); }
 .hero-content { position:relative; z-index:2; padding:80px 24px; }
 .hero-inner { max-width:680px; }
 .hero-badge { display:inline-block; padding:10px 20px; background:rgba(255,255,255,.15); backdrop-filter:blur(10px); border-radius:999px; font-size:15px; margin-bottom:24px; border:1px solid rgba(255,255,255,.2); line-height:1.1; }
 .hero-badge b { font-size:42px; font-weight:800; letter-spacing:-1px; line-height:1; vertical-align:middle; }
-.hero-title { font-size:56px; font-weight:800; line-height:1.1; margin-bottom:20px; letter-spacing:-1px; }
-.hero-subtitle { font-size:16px; line-height:1.6; opacity:.95; margin-bottom:32px; max-width:520px; }
+.hero-title { font-size:56px; font-weight:800; line-height:1.1; margin-bottom:20px; letter-spacing:-1px; text-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.hero-subtitle { font-size:16px; line-height:1.6; opacity:.95; margin-bottom:32px; max-width:520px; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
 .hero-buttons { display:flex; gap:12px; margin-bottom:32px; flex-wrap:wrap; }
 .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 24px; background:var(--white); color:var(--brand-dark); border-radius:999px; text-decoration:none; font-size:14px; font-weight:600; border:none; cursor:pointer; transition:all .2s; }
 .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(0,0,0,.2); }
 .btn-outline { display:inline-flex; align-items:center; gap:8px; padding:14px 24px; background:transparent; color:var(--white); border-radius:999px; text-decoration:none; font-size:14px; font-weight:500; border:1px solid rgba(255,255,255,.4); cursor:pointer; transition:all .2s; }
 .btn-outline:hover { background:rgba(255,255,255,.1); border-color:var(--white); }
-.hero-features { display:flex; gap:24px; font-size:13px; opacity:.95; flex-wrap:wrap; }
+.hero-features { display:flex; gap:24px; font-size:13px; opacity:.95; flex-wrap:wrap; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
 .hero-feature { display:flex; align-items:center; gap:8px; }
 
 .section { padding:80px 0; }
@@ -564,6 +557,7 @@ img { max-width:100%; }
 <div class="view active" id="view-home">
   <section class="hero">
     <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
     <div class="container hero-content">
       <div class="hero-inner">
         <span class="hero-badge">Цветы в Орске · Салон цветов «<b>Клумба</b>»</span>
