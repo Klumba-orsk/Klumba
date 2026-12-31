@@ -19,6 +19,22 @@
   --text:#1a1a1a; --text-muted:#6b7280; --white:#fff; --border:#e5e7eb;
   --danger:#ef4444; --success:#10b981; --warning:#f59e0b; --info:#2563eb;
   --transit:#0ea5e9;
+  @media (max-width: 1024px) and (min-width: 769px) {
+  .header-inner { gap: 8px; }
+  .logo-text { display: none; }
+  .logo-divider { display: none; }
+  .logo-city { display: none; }
+  .nav { gap: 4px; }
+  .nav-link { padding: 6px 8px; font-size: 13px; }
+  .btn-catalog { padding: 6px 12px; font-size: 13px; }
+  .btn-phone { padding: 8px 12px; }
+  .btn-phone .phone-text { display: none; }
+  .btn-login { padding: 6px 12px; font-size: 13px; }
+  .btn-profile { padding: 6px 12px; font-size: 13px; max-width: 100px; }
+  .btn-profile .profile-name-text { display: none; }
+  .hero-title { font-size: 42px; }
+  .hero-badge b { font-size: 32px; }
+  .hero-content { padding: 60px 24px; }
 }
 html { scroll-behavior: smooth; overflow-x: hidden; }
 body { font-family:'Inter',system-ui,-apple-system,sans-serif; background:var(--cream); color:var(--text); line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x: hidden; }
