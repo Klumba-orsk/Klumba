@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>KLUMBA — Салон Цветов | Цветы в Орске</title>
+<title>Салон цветов в Орске «Клумба»</title>
+<meta name="description" content="Салон цветов клумба предлагает вам доставку цветов по выгодной цене.">
+<meta name="og:title" content="Салон цветов в Орске «Клумба»">
+<meta name="og:description" content="Салон цветов клумба предлагает вам доставку цветов по выгодной цене.">
 <link rel="icon" type="image/png" href="Lotos.png">
 <link rel="apple-touch-icon" href="Lotos.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,22 +22,6 @@
   --text:#1a1a1a; --text-muted:#6b7280; --white:#fff; --border:#e5e7eb;
   --danger:#ef4444; --success:#10b981; --warning:#f59e0b; --info:#2563eb;
   --transit:#0ea5e9;
-  @media (max-width: 1024px) and (min-width: 769px) {
-  .header-inner { gap: 8px; }
-  .logo-text { display: none; }
-  .logo-divider { display: none; }
-  .logo-city { display: none; }
-  .nav { gap: 4px; }
-  .nav-link { padding: 6px 8px; font-size: 13px; }
-  .btn-catalog { padding: 6px 12px; font-size: 13px; }
-  .btn-phone { padding: 8px 12px; }
-  .btn-phone .phone-text { display: none; }
-  .btn-login { padding: 6px 12px; font-size: 13px; }
-  .btn-profile { padding: 6px 12px; font-size: 13px; max-width: 100px; }
-  .btn-profile .profile-name-text { display: none; }
-  .hero-title { font-size: 42px; }
-  .hero-badge b { font-size: 32px; }
-  .hero-content { padding: 60px 24px; }
 }
 html { scroll-behavior: smooth; overflow-x: hidden; }
 body { font-family:'Inter',system-ui,-apple-system,sans-serif; background:var(--cream); color:var(--text); line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x: hidden; }
@@ -89,7 +76,6 @@ img { max-width:100%; }
 .menu-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:98; opacity:0; pointer-events:none; transition:opacity .3s; }
 .menu-backdrop.show { opacity:1; pointer-events:auto; }
 
-/* ===== Нижняя навигация (мобилка) ===== */
 .bottom-nav { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--white); border-top:1px solid var(--border); z-index:99; padding:6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -2px 12px rgba(0,0,0,.06); }
 .bottom-nav-inner { display:flex; align-items:center; }
 .bn-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 4px; border:none; background:none; cursor:pointer; color:var(--text-muted); font-size:11px; font-weight:500; font-family:inherit; transition:color .2s; position:relative; }
@@ -360,6 +346,12 @@ img { max-width:100%; }
 .admin-stat { background:var(--cream-light); border:1px solid var(--border); border-radius:14px; padding:20px; }
 .admin-stat .num { font-size:32px; font-weight:800; color:var(--brand-dark); }
 .admin-stat .lbl { font-size:13px; color:var(--text-muted); }
+.admin-settings { margin-top:32px; padding-top:24px; border-top:1px solid var(--border); }
+.admin-settings h3 { font-size:16px; font-weight:700; margin-bottom:12px; }
+.admin-settings-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.admin-settings-row input { flex:1; min-width:200px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-size:14px; font-family:inherit; }
+.admin-settings-row button { padding:12px 20px; background:var(--brand-dark); color:var(--white); border:none; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; }
+.admin-settings-row button:hover { background:var(--brand-medium); }
 
 .profile-grid { display:grid; grid-template-columns:300px 1fr; gap:32px; align-items:start; }
 .profile-card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:28px; }
@@ -398,6 +390,7 @@ img { max-width:100%; }
 .toast.show { transform:translateY(0); opacity:1; }
 .toast.success { background:var(--success); }
 .toast.error { background:var(--danger); }
+.toast.neworder { background:var(--warning); color:#fff; font-weight:700; }
 
 .footer { background:var(--brand-dark); color:var(--white); padding:60px 0 0; }
 .footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:40px; padding-bottom:40px; }
@@ -411,7 +404,9 @@ img { max-width:100%; }
 .footer-col li { margin-bottom:12px; }
 .footer-col a { color:var(--white); opacity:.8; text-decoration:none; font-size:14px; transition:opacity .2s; cursor:pointer; display:inline-block; padding:4px 0; }
 .footer-col a:hover { opacity:1; }
-.footer-bottom { border-top:1px solid rgba(255,255,255,.15); padding:24px 0; display:flex; justify-content:space-between; font-size:13px; opacity:.7; flex-wrap:wrap; gap:12px; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.15); padding:24px 0; display:flex; justify-content:space-between; font-size:13px; opacity:.7; flex-wrap:wrap; gap:12px; align-items:center; }
+.footer-worktime { display:flex; align-items:center; gap:8px; font-size:13px; opacity:.9; }
+.footer-worktime svg { width:16px; height:16px; flex-shrink:0; }
 
 @media (max-width:1024px){
   .hero-title{font-size:42px}
@@ -427,10 +422,7 @@ img { max-width:100%; }
   .admin-stats{grid-template-columns:repeat(2,1fr)}
   .profile-grid{grid-template-columns:1fr}
 }
-@media (max-width:768px){
-  .container{padding:0 16px}
-  .header-inner{height:64px;gap:8px}
-  .mobile-menu{padding-top:72px}
+@media (max-width:1024px){
   .nav{display:none}
   .burger{display:flex}
   .logo-divider,.logo-city{display:none}
@@ -674,7 +666,7 @@ img { max-width:100%; }
       </ol>
     </div>
     <div class="delivery-grid">
-      <div class="delivery-card"><h3>⚡ Скорость доставки</h3><ul><li><b>Быстрая доставка</b> — от 20 минут по Орску</li><li>Доставка в удобное для вас время</li><li>Время доставки от 40 минут до 2 часов в зависимости от сложности букета и расстояния</li></ul></div>
+      <div class="delivery-card"><h3>⚡ Скорость доставки</h3><ul><li><b>Быстрая доставка</b> — от 20 минут по Орску</li><li>Доставка в удобное для вас время</li></ul></div>
       <div class="delivery-card"><h3>💰 Стоимость доставки</h3><ul><li><b>По Орску</b> <span class="delivery-price">250 ₽</span></li><li><b>За пределы населённого пункта</b> <span class="delivery-price">+40 ₽/км</span></li><li><b>Бесплатно по Советскому району</b> при заказе от 5000 ₽</li></ul></div>
       <div class="delivery-card"><h3>🎁 Дополнения</h3><ul><li>Фото букета перед доставкой — по запросу клиента при оформлении заказа</li><li>Анонимная доставка — сообщите менеджеру, если хотите остаться инкогнито</li></ul></div>
       <div class="delivery-card"><h3>⚠️ Важно</h3><ul><li>При предварительном оформлении и оплате заказа на праздничные дни — возврат невозможен</li><li>В связи с высоким спросом цветок для каждого заказа предварительно резервируется и оплачивается поставщику</li><li>Доставка цветов по Орску и Оренбургской области</li></ul></div>
@@ -737,6 +729,14 @@ img { max-width:100%; }
       <div class="admin-panel" id="panel-categories"><div class="admin-panel-head"><h2>Категории</h2><button class="btn-add" onclick="openCategoryForm()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Добавить категорию</button></div><div id="adminCategoriesList"></div></div>
       <div class="admin-panel" id="panel-orders"><div class="admin-stats" id="adminOrderStats"></div><div class="admin-panel-head"><h2>Заказы</h2></div><div id="adminOrdersList"></div></div>
       <div class="admin-panel" id="panel-reviews"><div class="admin-panel-head"><h2>Отзывы</h2></div><div id="adminReviewsList"></div></div>
+      <div class="admin-settings">
+        <h3>⏰ Время работы сайта</h3>
+        <div class="admin-settings-row">
+          <input type="text" id="workTimeInput" placeholder="Например: Ежедневно с 8:00 до 20:00">
+          <button onclick="saveWorkTime()">Сохранить</button>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Отображается в самом низу сайта рядом с логотипом.</p>
+      </div>
     </div>
   </div></div></section>
 </div>
@@ -760,11 +760,16 @@ img { max-width:100%; }
         <li><a onclick="navigate('custom')">Букет на заказ</a></li>
       </ul></div>
     </div>
-    <div class="footer-bottom"><span>© 2026 «Клумба», Орск. Все права защищены.</span></div>
+    <div class="footer-bottom">
+      <span>© 2026 «Клумба», Орск. Все права защищены.</span>
+      <span class="footer-worktime">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span id="footerWorkTime">Ежедневно с 8:00 до 20:00</span>
+      </span>
+    </div>
   </div>
 </footer>
 
-<!-- Нижняя навигация (мобилка) -->
 <nav class="bottom-nav" id="bottomNav">
   <div class="bottom-nav-inner">
     <button class="bn-item active" data-page="home" onclick="navigate('home')">
@@ -813,6 +818,8 @@ const ADMIN_EMAIL = 'admin@klumba.ru';
 const OCCASIONS = ['День рождения','Свадьба','Годовщина','Признание в любви','Благодарность','День матери','8 Марта','Без повода'];
 const PRICE_RANGES = ['до 1500','1500-3000','3000-5000','от 5000'];
 const DB_KEY = 'klumba_db_v1';
+const WORKTIME_KEY = 'klumba_worktime';
+const DEFAULT_WORKTIME = 'Ежедневно с 8:00 до 20:00';
 const DEFAULT_CAT_IMG = 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80';
 const ORDER_STATUSES = { new:'Новый', progress:'В работе', transit:'Едет к вам', done:'Выполнен' };
 
@@ -987,6 +994,8 @@ window.addEventListener('load', async ()=>{
   const h=location.hash.replace('#',''); 
   if(['catalog','reviews','custom','admin','favorites','profile','delivery'].includes(h)) navigate(h); 
   updateAuthUI();
+  loadWorkTime();
+  startOrderWatcher();
 });
 window.addEventListener('popstate', ()=>{ const h=location.hash.replace('#','')||'home'; navigate(h); });
 
@@ -1400,7 +1409,7 @@ async function submitReview(e){
 }
 
 function switchAdminTab(tab){ document.querySelectorAll('.admin-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab)); document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active')); document.getElementById('panel-'+tab).classList.add('active'); }
-function renderAdmin(){ document.getElementById('tabCountProducts').textContent=db.products.length; document.getElementById('tabCountCategories').textContent=db.categories.length; document.getElementById('tabCountOrders').textContent=db.orders.length; document.getElementById('tabCountReviews').textContent=db.reviews.length; renderAdminProducts(); renderAdminCategories(); renderAdminOrders(); renderAdminReviews(); }
+function renderAdmin(){ document.getElementById('tabCountProducts').textContent=db.products.length; document.getElementById('tabCountCategories').textContent=db.categories.length; document.getElementById('tabCountOrders').textContent=db.orders.length; document.getElementById('tabCountReviews').textContent=db.reviews.length; renderAdminProducts(); renderAdminCategories(); renderAdminOrders(); renderAdminReviews(); loadWorkTime(); }
 function renderAdminProducts(){
   const el=document.getElementById('adminProductsList');
   if(!db.products.length){ el.innerHTML=emptyBlock('Букетов пока нет','Нажмите «Добавить букет», чтобы создать первый.','🌷'); return; }
@@ -1649,6 +1658,59 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeCart(); clos
 window.addEventListener('scroll',()=>{ const h=document.querySelector('.header'); h.style.boxShadow=window.scrollY>10?'0 2px 20px rgba(0,0,0,.05)':'none'; });
 
 renderHomeCategories(); renderHomeOccasions(); renderHomeProducts(); renderFilterTags(); renderCatalog(); renderReviews(); fillCustomOccasions(); updateBadges(); updateAuthUI();
+
+function loadWorkTime(){
+  const wt = localStorage.getItem(WORKTIME_KEY) || DEFAULT_WORKTIME;
+  const ft = document.getElementById('footerWorkTime');
+  if(ft) ft.textContent = wt;
+  const inp = document.getElementById('workTimeInput');
+  if(inp && !inp.value) inp.value = wt;
+}
+function saveWorkTime(){
+  const inp = document.getElementById('workTimeInput');
+  const val = (inp.value || '').trim() || DEFAULT_WORKTIME;
+  localStorage.setItem(WORKTIME_KEY, val);
+  const ft = document.getElementById('footerWorkTime');
+  if(ft) ft.textContent = val;
+  showToast('Время работы обновлено','success');
+}
+
+let lastSeenOrderId = null;
+function playNotifSound(){
+  try {
+    const a = new Audio('sound.mp3');
+    a.volume = 1.0;
+    a.play().catch(()=>{});
+  } catch(e){}
+}
+function startOrderWatcher(){
+  const init = async () => {
+    if(!isAdmin()) return;
+    try {
+      const { data } = await sb.from('orders').select('id').order('id',{ascending:false}).limit(1);
+      if(data && data[0]) lastSeenOrderId = data[0].id;
+    } catch(e){}
+  };
+  init();
+  setInterval(async () => {
+    if(!isAdmin()) return;
+    try {
+      const { data } = await sb.from('orders').select('id,name,phone').order('id',{ascending:false}).limit(1);
+      if(data && data[0]){
+        const newestId = data[0].id;
+        if(lastSeenOrderId === null){ lastSeenOrderId = newestId; return; }
+        if(newestId !== lastSeenOrderId && newestId > lastSeenOrderId){
+          lastSeenOrderId = newestId;
+          playNotifSound();
+          const nm = data[0].name || 'Клиент';
+          showToast('🔔 Новый заказ от: '+nm, 'neworder');
+          await pullFromSupabase();
+          if(document.getElementById('view-admin').classList.contains('active')) renderAdmin();
+        }
+      }
+    } catch(e){}
+  }, 30000);
+}
 </script>
 
 </body>
