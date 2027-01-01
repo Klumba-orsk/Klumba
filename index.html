@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Салон цветов в Орске «Клумба»</title>
 <meta name="description" content="Салон цветов клумба предлагает вам доставку цветов по выгодной цене.">
-<meta name="og:title" content="Салон цветов в Орске «Клумба»">
-<meta name="og:description" content="Салон цветов клумба предлагает вам доставку цветов по выгодной цене.">
+<meta property="og:title" content="Салон цветов в Орске «Клумба»">
+<meta property="og:description" content="Салон цветов клумба предлагает вам доставку цветов по выгодной цене.">
 <link rel="icon" type="image/png" href="Lotos.png">
 <link rel="apple-touch-icon" href="Lotos.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -421,8 +421,6 @@ img { max-width:100%; }
   .admin-logout{width:auto;margin:0;flex-shrink:0;white-space:nowrap}
   .admin-stats{grid-template-columns:repeat(2,1fr)}
   .profile-grid{grid-template-columns:1fr}
-}
-@media (max-width:1024px){
   .nav{display:none}
   .burger{display:flex}
   .logo-divider,.logo-city{display:none}
@@ -735,7 +733,7 @@ img { max-width:100%; }
           <input type="text" id="workTimeInput" placeholder="Например: Ежедневно с 8:00 до 20:00">
           <button onclick="saveWorkTime()">Сохранить</button>
         </div>
-        <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Отображается в самом низу сайта рядом с логотипом.</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Отображается в самом низу сайта рядом с копирайтом.</p>
       </div>
     </div>
   </div></div></section>
@@ -818,7 +816,6 @@ const ADMIN_EMAIL = 'admin@klumba.ru';
 const OCCASIONS = ['День рождения','Свадьба','Годовщина','Признание в любви','Благодарность','День матери','8 Марта','Без повода'];
 const PRICE_RANGES = ['до 1500','1500-3000','3000-5000','от 5000'];
 const DB_KEY = 'klumba_db_v1';
-const WORKTIME_KEY = 'klumba_worktime';
 const DEFAULT_WORKTIME = 'Ежедневно с 8:00 до 20:00';
 const DEFAULT_CAT_IMG = 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80';
 const ORDER_STATUSES = { new:'Новый', progress:'В работе', transit:'Едет к вам', done:'Выполнен' };
@@ -1081,6 +1078,7 @@ async function pullFromSupabase(){
     if(r.data) db.reviews = r.data.map(x=>({name:x.name,date:new Date(x.created_at).toLocaleDateString('ru-RU'),rating:x.rating,text:x.text,source:x.source,userId:x.user_id,photo:x.photo,orderId:x.order_id,_sbId:x.id}));
     saveDB();
   } catch(e){ console.error('pullFromSupabase:', e); }
+  loadWorkTime();
 }
 
 async function syncProductsToSb(){
@@ -1659,20 +1657,34 @@ window.addEventListener('scroll',()=>{ const h=document.querySelector('.header')
 
 renderHomeCategories(); renderHomeOccasions(); renderHomeProducts(); renderFilterTags(); renderCatalog(); renderReviews(); fillCustomOccasions(); updateBadges(); updateAuthUI();
 
-function loadWorkTime(){
-  const wt = localStorage.getItem(WORKTIME_KEY) || DEFAULT_WORKTIME;
-  const ft = document.getElementById('footerWorkTime');
-  if(ft) ft.textContent = wt;
-  const inp = document.getElementById('workTimeInput');
-  if(inp && !inp.value) inp.value = wt;
+async function loadWorkTime(){
+  try {
+    const { data } = await sb.from('site_settings').select('work_time').eq('id',1).maybeSingle();
+    const wt = (data && data.work_time) ? data.work_time : DEFAULT_WORKTIME;
+    const ft = document.getElementById('footerWorkTime');
+    if(ft) ft.textContent = wt;
+    const inp = document.getElementById('workTimeInput');
+    if(inp && document.activeElement !== inp) inp.value = wt;
+  } catch(e){
+    const ft = document.getElementById('footerWorkTime');
+    if(ft) ft.textContent = DEFAULT_WORKTIME;
+  }
 }
-function saveWorkTime(){
+
+async function saveWorkTime(){
+  if(!isAdmin()){ showToast('Только для админа','error'); return; }
   const inp = document.getElementById('workTimeInput');
   const val = (inp.value || '').trim() || DEFAULT_WORKTIME;
-  localStorage.setItem(WORKTIME_KEY, val);
-  const ft = document.getElementById('footerWorkTime');
-  if(ft) ft.textContent = val;
-  showToast('Время работы обновлено','success');
+  try {
+    const { error } = await sb.from('site_settings').update({ work_time: val, updated_at: new Date().toISOString() }).eq('id',1);
+    if(error) throw error;
+    const ft = document.getElementById('footerWorkTime');
+    if(ft) ft.textContent = val;
+    showToast('Время работы обновлено','success');
+  } catch(e){
+    console.error('saveWorkTime:', e);
+    showToast('Ошибка сохранения','error');
+  }
 }
 
 let lastSeenOrderId = null;
