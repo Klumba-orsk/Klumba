@@ -988,11 +988,19 @@ window.addEventListener('load', async ()=>{
     setCurrentUser(getCurrentUser());
   }
   await pullFromSupabase();
-  const h=location.hash.replace('#',''); 
-  if(['catalog','reviews','custom','admin','favorites','profile','delivery'].includes(h)) navigate(h); 
+  renderHomeCategories(); 
+  renderHomeOccasions(); 
+  renderHomeProducts(); 
+  renderFilterTags(); 
+  renderCatalog(); 
+  renderReviews(); 
+  fillCustomOccasions(); 
+  updateBadges(); 
   updateAuthUI();
   loadWorkTime();
   startOrderWatcher();
+  const h=location.hash.replace('#',''); 
+  if(['catalog','reviews','custom','admin','favorites','profile','delivery'].includes(h)) navigate(h); 
 });
 window.addEventListener('popstate', ()=>{ const h=location.hash.replace('#','')||'home'; navigate(h); });
 
@@ -1654,8 +1662,6 @@ function escAttr(s){ return String(s==null?'':s).replace(/'/g,"\\'").replace(/"/
 function showToast(msg,type=''){ const t=document.getElementById('toast'); t.textContent=msg; t.className='toast show '+type; clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>t.classList.remove('show'),2500); }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeCart(); closeCheckout(); closeReviewModal(); closeProductForm(); closeCategoryForm(); closeThanks(); closeAuthModal(); closeMenu(); } });
 window.addEventListener('scroll',()=>{ const h=document.querySelector('.header'); h.style.boxShadow=window.scrollY>10?'0 2px 20px rgba(0,0,0,.05)':'none'; });
-
-renderHomeCategories(); renderHomeOccasions(); renderHomeProducts(); renderFilterTags(); renderCatalog(); renderReviews(); fillCustomOccasions(); updateBadges(); updateAuthUI();
 
 async function loadWorkTime(){
   try {
