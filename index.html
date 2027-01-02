@@ -1702,14 +1702,14 @@ notifAudio.loop = false;
 
 let audioUnlocked = false;
 function unlockAudio(){
+  const banner = document.getElementById('audioBanner');
+  if(banner) banner.remove();
   if(audioUnlocked) return;
   audioUnlocked = true;
   notifAudio.play().then(()=>{
     notifAudio.pause();
     notifAudio.currentTime = 0;
   }).catch(()=>{});
-  const banner = document.getElementById('audioBanner');
-  if(banner) banner.remove();
 }
 document.addEventListener('click', unlockAudio);
 document.addEventListener('keydown', unlockAudio);
@@ -1717,6 +1717,7 @@ document.addEventListener('touchstart', unlockAudio);
 
 function showAudioBanner(){
   if(!isAdmin()) return;
+  if(audioUnlocked) return;
   const existing = document.getElementById('audioBanner');
   if(existing) return;
   const banner = document.createElement('div');
