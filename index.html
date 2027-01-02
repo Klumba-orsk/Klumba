@@ -999,6 +999,7 @@ window.addEventListener('load', async ()=>{
   updateAuthUI();
   loadWorkTime();
   startOrderWatcher();
+  setTimeout(showAudioBanner, 2000);
   const h=location.hash.replace('#',''); 
   if(['catalog','reviews','custom','admin','favorites','profile','delivery'].includes(h)) navigate(h); 
 });
@@ -1680,12 +1681,12 @@ async function loadWorkTime(){
 async function saveWorkTime(){
   if(!isAdmin()){ showToast('Только для админа','error'); return; }
   const inp = document.getElementById('workTimeInput');
-  const val = (inp.value || '').trim() || DEFAULT_WORKTIME;
+  const v = (inp.value || '').trim() || DEFAULT_WORKTIME;
   try {
-    const { error } = await sb.from('site_settings').update({ work_time: val, updated_at: new Date().toISOString() }).eq('id',1);
+    const { error } = await sb.from('site_settings').update({ work_time: v, updated_at: new Date().toISOString() }).eq('id',1);
     if(error) throw error;
     const ft = document.getElementById('footerWorkTime');
-    if(ft) ft.textContent = val;
+    if(ft) ft.textContent = v;
     showToast('Время работы обновлено','success');
   } catch(e){
     console.error('saveWorkTime:', e);
@@ -1694,13 +1695,47 @@ async function saveWorkTime(){
 }
 
 let lastSeenOrderId = null;
-function playNotifSound(){
-  try {
-    const a = new Audio('sound.mp3');
-    a.volume = 1.0;
-    a.play().catch(()=>{});
-  } catch(e){}
+const notifAudio = new Audio('sound.mp3');
+notifAudio.preload = 'auto';
+notifAudio.volume = 1.0;
+notifAudio.loop = false;
+
+let audioUnlocked = false;
+function unlockAudio(){
+  if(audioUnlocked) return;
+  audioUnlocked = true;
+  notifAudio.play().then(()=>{
+    notifAudio.pause();
+    notifAudio.currentTime = 0;
+  }).catch(()=>{});
+  const banner = document.getElementById('audioBanner');
+  if(banner) banner.remove();
 }
+document.addEventListener('click', unlockAudio);
+document.addEventListener('keydown', unlockAudio);
+document.addEventListener('touchstart', unlockAudio);
+
+function showAudioBanner(){
+  if(!isAdmin()) return;
+  const existing = document.getElementById('audioBanner');
+  if(existing) return;
+  const banner = document.createElement('div');
+  banner.id = 'audioBanner';
+  banner.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--warning);color:#fff;padding:14px 24px;border-radius:12px;font-size:14px;font-weight:600;z-index:3000;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;';
+  banner.innerHTML = '🔔 Нажмите чтобы включить звук уведомлений';
+  banner.onclick = unlockAudio;
+  document.body.appendChild(banner);
+  setTimeout(()=>{ if(banner.parentNode) banner.remove(); }, 10000);
+}
+
+function playNotifSound(){
+  if(!audioUnlocked) return;
+  notifAudio.currentTime = 0;
+  notifAudio.play().catch(e => {
+    console.warn('Audio play failed:', e);
+  });
+}
+
 function startOrderWatcher(){
   const init = async () => {
     if(!isAdmin()) return;
